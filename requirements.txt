@@ -1,0 +1,6 @@
+# 注意: 不包含 torch! AMD 镜像已内置 ROCm 适配版 PyTorch, 禁止 pip install torch 以免破坏底层驱动
+gradio==5.29.0
+transformers>=4.57.0
+modelscope>=1.31.0
+pillow>=10.0.0
+qwen-vl-utils>=0.0.9

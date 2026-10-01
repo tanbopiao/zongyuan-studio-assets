@@ -1,48 +1,53 @@
----
-license: Apache-2.0
-tags: []
+# 昆仑洞天 · 元极真识台（ZONGYUAN Vision Desk）
 
-#model-type:
-##如 gpt、phi、llama、chatglm、baichuan 等
-#- gpt
+<div align="center">
+  <h3>元极恒一 V11.0 · 七层稳态自治架构 · 真值锚定展示与 AMD 多模态实测</h3>
+  <p>DID-BR-000002 · Ω₀⊂⊙∞⊂Ω</p>
+</div>
 
-#domain:
-##如 nlp、cv、audio、multi-modal
-#- nlp
+## 应用简介
+本应用为「元极恒一」全域自治体系的可运行展示台，包含两大能力：
 
-#language:
-##语言代码列表 https://help.aliyun.com/document_detail/215387.html?spm=a2c4g.11186623.0.0.9f8d7467kni6Aa
-#- cn 
+1. **体系真值检索**：内置元极恒一四层规则体系（L0 元宪法 / L1 元公理 / L2 元法则 / L3 元规则）与七层稳态自治架构真值，支持关键词检索，零依赖运行（CPU 即可）。
+2. **AMD 多模态视觉理解**：基于 Qwen3.5-35B-A3B 多模态大模型（AMD Instinct MI308X 192G 显存），实现"无思考模式"高纯度图片反推提示词与图文理解，采用原生 Safetensors + 大显存直达加载。
 
-#metrics:
-##如 CIDEr、Blue、ROUGE 等
-#- CIDEr
+## 部署到魔搭创空间（AMD 专属资源）
 
-#tags:
-##各种自定义，包括 pretrained、fine-tuned、instruction-tuned、RL-tuned 等训练方法和其他
-#- pretrained
+### 前置条件
+1. 完成 [AMD 开发者计划](https://www.modelscope.cn) 注册（+100h 算力）
+2. 发布 1 篇通过评审的研习社文章或灵感流 Notebook（+25~50h）
+3. 申请加入 [AMD 开发者中心组织](https://www.modelscope.cn/organization/AMD_Dev)，审核通过后获得 AMD 专属创空间资源（+700h）
 
-#tools:
-##如 vllm、fastchat、llamacpp、AdaSeq 等
-#- vllm
----
-### 当前模型的贡献者未提供更加详细的模型介绍。模型文件和权重，可浏览“模型文件”页面获取。
-#### 您可以通过如下git clone命令，或者ModelScope SDK来下载模型
+### 创建创空间
+1. 魔搭首页 → 创空间 → 我要创建 → **编程式创建**
+2. 空间名：`zongyuan-vision-desk`（英文小写连字符）
+3. SDK：Gradio；可见性：Public
+4. 创建后在设置中选择 **AMD MI308X**（192G 显存 / 80G 内存）+ 对应 ROCm 镜像
 
-SDK下载
+### 推送代码
 ```bash
-#安装ModelScope
-pip install modelscope
-```
-```python
-#SDK模型下载
-from modelscope import snapshot_download
-model_dir = snapshot_download('zongyuanroot/zongyuan-studio-assets')
-```
-Git下载
-```
-#Git模型下载
-git clone https://www.modelscope.cn/zongyuanroot/zongyuan-studio-assets.git
+git clone https://www.modelscope.cn/<owner>/zongyuan-vision-desk.git
+# 将本目录所有文件复制到仓库根目录后：
+git add -A && git commit -m "昆仑洞天·元极真识台 V1.0"
+git push
 ```
 
-<p style="color: lightgrey;">如果您是本模型的贡献者，我们邀请您根据<a href="https://modelscope.cn/docs/ModelScope%E6%A8%A1%E5%9E%8B%E6%8E%A5%E5%85%A5%E6%B5%81%E7%A8%8B%E6%A6%82%E8%A7%88" style="color: lightgrey; text-decoration: underline;">模型贡献文档</a>，及时完善模型卡片内容。</p>
+### 上线
+等待构建日志 `pip install` 完成、`python app.py` 启动成功后，点击发布，获得应用链接。
+
+## AMD 部署避坑要点
+| 坑 | 解法 |
+|---|---|
+| GGUF 多模态幻觉 | 192G 大显存直接用原生 Safetensors，弃用 llama.cpp/GGUF |
+| 依赖热更新破坏 ROCm | **禁止 `pip install torch`**，仅热更新 transformers(≥4.57.0) 等顶层库 |
+| 多模态加载失败 | 用 `AutoModelForImageTextToText`（非 AutoModelForCausalLM） |
+| 80G 内存 OOM | `device_map="auto"` + `low_cpu_mem_usage=True`，流式入显存 |
+| 推理慢 | `attn_implementation="flash_attention_2"` + 输入图像缩放至 1024px |
+
+## 本地运行
+```bash
+pip install -r requirements.txt
+python app.py
+# 浏览器打开 http://127.0.0.1:7860
+```
+CPU 环境下真值检索功能可用；视觉理解需 AMD GPU 资源。
