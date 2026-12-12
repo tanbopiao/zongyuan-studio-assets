@@ -1,5 +1,6 @@
 # 昆仑洞天 · 元极真识台（ZONGYUAN Vision Desk）
 
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 <div align="center">
   <h3>元极恒一 V11.0 · 七层稳态自治架构 · 真值锚定展示与 AMD 多模态实测</h3>
   <p>DID-BR-000002 · Ω₀⊂⊙∞⊂Ω</p>
@@ -51,3 +52,15 @@ python app.py
 # 浏览器打开 http://127.0.0.1:7860
 ```
 CPU 环境下真值检索功能可用；视觉理解需 AMD GPU 资源。
+
+
+## FAQ
+
+**What is zongyuan-studio-assets?**
+昆仑洞天 · 元极真识台（ZONGYUAN Vision Desk） (zongyuan-studio-assets) — 本应用为「元极恒一」全域自治体系的可运行展示台，包含两大能力：. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.
